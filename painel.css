@@ -1,0 +1,345 @@
+/* =========================================================
+   Painel de pedidos do Açaébas — área restrita
+   ========================================================= */
+
+:root {
+  --plum-950: #1c0527;
+  --plum-900: #2d0a3f;
+  --plum-800: #3d1155;
+  --plum-600: #6b2a90;
+  --berry:    #d94f7f;
+  --lime:     #b7d94f;
+  --cream:    #fdf7f1;
+  --ink:      #241428;
+  --ink-soft: #6a5670;
+  --linha:    #ece0f2;
+  --ease: cubic-bezier(.22,.68,.24,1);
+}
+
+* { box-sizing: border-box; }
+
+/* Sem isto, um `display` do CSS vence o [hidden] do navegador e a tela
+   escondida continua aparecendo por cima da outra. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+h1 { font-family: "Fraunces", Georgia, serif; font-weight: 600; }
+
+/* ---------- Botões ---------- */
+.bt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background: var(--plum-800);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  font-size: .9rem;
+  cursor: pointer;
+  transition: transform .25s var(--ease), background .25s var(--ease), opacity .25s var(--ease);
+}
+.bt:hover { transform: translateY(-1px); background: var(--plum-600); }
+.bt:active { transform: none; }
+.bt:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.bt--cheio { width: 100%; background: var(--berry); }
+.bt--cheio:hover { background: #c2416f; }
+/* fantasma = para usar sobre o topo escuro */
+.bt--fantasma { background: transparent; border-color: rgba(255,255,255,.35); color: #fff; }
+.bt--fantasma:hover { background: rgba(255,255,255,.12); }
+
+/* claro = mesmo desenho, mas para áreas de fundo claro */
+.bt--claro {
+  background: #fff;
+  border-color: var(--linha);
+  color: var(--plum-900);
+}
+.bt--claro:hover { background: #f7f0fa; border-color: var(--plum-600); color: var(--plum-900); }
+
+/* ---------- Tela de login ---------- */
+.entrada {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(120% 80% at 50% 0%, var(--plum-800), var(--plum-950) 70%);
+}
+.entrada__cartao {
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  border-radius: 22px;
+  padding: 34px 28px;
+  text-align: center;
+  box-shadow: 0 40px 80px -40px rgba(0,0,0,.7);
+  animation: sobe .7s var(--ease);
+}
+@keyframes sobe { from { opacity: 0; transform: translateY(20px); } }
+.entrada__cartao img { border-radius: 50%; margin-bottom: 12px; }
+.entrada__cartao h1 { margin: 0 0 4px; font-size: 1.5rem; }
+.entrada__sub { margin: 0 0 24px; color: var(--ink-soft); font-size: .9rem; }
+.entrada__cartao label {
+  display: block;
+  text-align: left;
+  font-size: .84rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--plum-900);
+}
+.entrada__cartao input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  font: inherit;
+  border: 1.5px solid var(--linha);
+  border-radius: 12px;
+  background: var(--cream);
+}
+.entrada__cartao input:focus { outline: none; border-color: var(--plum-600); background: #fff; }
+
+/* "Manter conectado" — precisa desfazer o `display:block` do label e o
+   `width:100%` do input, que valem para os campos de texto acima. */
+.entrada__cartao label.lembrar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: -4px 0 18px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.entrada__cartao label.lembrar input {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  flex: none;
+  accent-color: var(--plum-600);
+  cursor: pointer;
+}
+
+.erro {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(217,79,127,.1);
+  border: 1px solid rgba(217,79,127,.35);
+  color: #a32552;
+  font-size: .86rem;
+}
+
+/* ---------- Topo do painel ---------- */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  background: var(--plum-950);
+  color: #fff;
+}
+.topo__marca { display: flex; align-items: center; gap: 12px; }
+.topo__marca img { border-radius: 50%; }
+.topo__marca strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: 1.15rem; }
+.topo__marca span { font-size: .78rem; color: rgba(255,255,255,.6); }
+.topo__acoes { display: flex; gap: 8px; }
+
+/* ---------- Cartões de resumo ---------- */
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 20px;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+.cartao {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 16px;
+  padding: 16px;
+}
+.cartao span {
+  display: block;
+  font-size: .74rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.cartao strong { font-family: "Fraunces", Georgia, serif; font-size: 1.7rem; color: var(--plum-900); }
+.cartao--destaque { background: var(--plum-900); border-color: var(--plum-900); }
+.cartao--destaque span { color: rgba(255,255,255,.6); }
+.cartao--destaque strong { color: var(--lime); }
+
+/* ---------- Filtros ---------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  padding: 0 20px 16px;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+.campo { display: flex; flex-direction: column; gap: 5px; }
+.campo--cresce { flex: 1 1 180px; }
+.campo--botoes { flex-direction: row; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.campo label { font-size: .78rem; font-weight: 600; color: var(--plum-900); }
+.campo input, .campo select {
+  min-height: 44px;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: .92rem;
+  border: 1.5px solid var(--linha);
+  border-radius: 12px;
+  background: #fff;
+}
+.campo input:focus, .campo select:focus { outline: none; border-color: var(--plum-600); }
+
+.aviso {
+  max-width: 1200px;
+  margin: 0 auto 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(217,79,127,.09);
+  border: 1px solid rgba(217,79,127,.3);
+  color: #a32552;
+  font-size: .88rem;
+}
+.aviso--ok { background: rgba(31,170,84,.1); border-color: rgba(31,170,84,.35); color: #14733a; }
+
+/* ---------- Tabela ---------- */
+.tabela-area {
+  max-width: 1200px;
+  margin: 0 auto 24px;
+  padding: 0 20px;
+  overflow-x: auto;
+}
+.tabela {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.tabela th, .tabela td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--linha);
+  font-size: .9rem;
+  vertical-align: middle;
+}
+.tabela th {
+  background: #f7f0fa;
+  font-size: .74rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--plum-900);
+  white-space: nowrap;
+}
+.tabela th.ord { cursor: pointer; user-select: none; }
+.tabela th.ord:hover { color: var(--berry); }
+.tabela th.ord::after { content: " ⇅"; opacity: .4; font-size: .9em; }
+.tabela th.ord.asc::after  { content: " ↑"; opacity: 1; }
+.tabela th.ord.desc::after { content: " ↓"; opacity: 1; }
+.tabela tbody tr { transition: background .2s var(--ease); }
+.tabela tbody tr:hover { background: #fdf9ff; }
+.tabela tbody tr:last-child td { border-bottom: 0; }
+.tabela tbody tr.saindo { opacity: .35; }
+.tabela tbody tr.cancelado td:not(.acoes) { text-decoration: line-through; color: var(--ink-soft); }
+
+.nome-cel { font-weight: 600; }
+.dia-cel { white-space: nowrap; }
+.recebido-cel { white-space: nowrap; color: var(--ink-soft); font-size: .84rem; }
+
+.sel-status {
+  min-height: 38px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1.5px solid;
+  cursor: pointer;
+  background: #fff;
+}
+.sel-status[data-v="novo"]       { color: #8a5a00; border-color: #f0c66b; background: #fff8e8; }
+.sel-status[data-v="confirmado"] { color: #1e4d8f; border-color: #8fb6e8; background: #eef4fd; }
+.sel-status[data-v="entregue"]   { color: #14733a; border-color: #7fcfa0; background: #ecf9f1; }
+.sel-status[data-v="cancelado"]  { color: #a32552; border-color: #e79cba; background: #fdeef4; }
+
+.obs-cel input {
+  width: 100%;
+  min-width: 140px;
+  min-height: 38px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: .86rem;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+}
+.obs-cel input:hover { background: #f7f0fa; }
+.obs-cel input:focus { outline: none; border-color: var(--plum-600); background: #fff; }
+
+.bt-apagar {
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 8px 10px;
+  border-radius: 8px;
+  min-height: 38px;
+}
+.bt-apagar:hover { background: #fdeef4; color: #a32552; }
+
+.vazio { text-align: center; color: var(--ink-soft); padding: 40px 0; }
+.rodape-nota {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: .82rem;
+  padding: 0 20px 40px;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 700px) {
+  .campo--botoes { margin-left: 0; width: 100%; }
+  .campo--botoes .bt { flex: 1 1 auto; }
+}
+@media (min-width: 760px) {
+  .resumo { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ---------- Impressão: vira lista de conferência ---------- */
+@media print {
+  .topo, .filtros, .rodape-nota, .aviso, .bt-apagar, .resumo { display: none !important; }
+  body { background: #fff; }
+  .tabela-area { overflow: visible; padding: 0; }
+  .tabela { min-width: 0; border: 0; }
+  .tabela th { background: #eee !important; -webkit-print-color-adjust: exact; }
+  .sel-status { border: 0; background: none !important; padding: 0; }
+  .obs-cel input { border: 0; }
+}

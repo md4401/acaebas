@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pexels.com data:; connect-src https://uvnulnxwngihkrqbkkcd.supabase.co; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2d0a3f">
+<title>Açaébas — Açaí na Anglo Leonardo da Vinci, Osasco</title>
+<meta name="description" content="Açaí de 400ml por R$ 15 na Escola Anglo Leonardo da Vinci, em Osasco. Encomende pelo WhatsApp e retire no 1º intervalo sem pegar fila. Parte do lucro vai para a Igreja São Francisco de Assis.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/logo-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=d3d8ee97">
+<script src="intro.js?v=fcf2452d"></script>
+</head>
+<body>
+
+<!-- Cortina de abertura -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__painel intro__painel--cima"></div>
+  <div class="intro__painel intro__painel--baixo"></div>
+  <div class="intro__logo"><img src="img/logo.webp" alt="" width="120" height="120"></div>
+</div>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a href="#topo" class="logo">
+      <img src="img/logo.webp" alt="" class="logo__img" width="40" height="40">
+      <span class="logo__text">Açaébas</span>
+    </a>
+    <nav class="nav__links">
+      <a href="#onde">Onde e quando</a>
+      <a href="#acai">O açaí</a>
+      <a href="#doacao">Doação</a>
+    </nav>
+    <a href="#pedido" class="btn btn--sm">Encomendar</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="topo">
+  <div class="hero__media">
+    <img src="img/copo-acai.jpg"
+         srcset="img/copo-acai-sm.jpg 800w, img/copo-acai.jpg 1024w"
+         sizes="100vw"
+         alt="Copo de açaí do Açaébas com granola e leite condensado"
+         fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero__veil"></div>
+
+  <div class="wrap hero__content">
+    <p class="hero__eyebrow"><span class="dot"></span> Escola Anglo Leonardo da Vinci · Osasco</p>
+    <h1 class="hero__title">
+      <span class="line"><span>Açaí de verdade,</span></span>
+      <span class="line"><span>no intervalo da escola.</span></span>
+    </h1>
+    <p class="hero__lead">
+      Copo de 400&nbsp;ml por R$&nbsp;15, com quantos complementos você quiser.
+      Encomendou pelo WhatsApp? A gente entrega <strong>todos os dias</strong>, sem você pegar fila.
+    </p>
+    <div class="hero__actions">
+      <a href="#pedido" class="btn btn--lg">Montar meu açaí</a>
+      <a href="#doacao" class="btn btn--ghost btn--lg">Nosso projeto</a>
+    </div>
+  </div>
+
+  <div class="hero__facts">
+    <div class="wrap facts">
+      <div class="fact"><strong data-conta="400" data-sufixo=" ml">400 ml</strong><span>tamanho do copo</span></div>
+      <div class="fact"><strong data-conta="15" data-prefixo="R$ ">R$ 15</strong><span>com todos os complementos</span></div>
+      <div class="fact"><strong>Todo dia</strong><span>entrega de encomenda</span></div>
+      <div class="fact"><strong>Sem fila</strong><span>para quem encomenda</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ONDE E QUANDO ============ -->
+<section class="section section--cream" id="onde">
+  <div class="wrap">
+    <div class="split">
+      <div class="split__text reveal">
+        <p class="eyebrow">Onde e quando</p>
+        <h2 class="texto-anima">Entrega todo dia. Montado na hora, segunda e sexta.</h2>
+        <p class="lead pinta">
+          Estamos na <strong>Escola Anglo Leonardo da Vinci</strong>, em Osasco.
+          Encomenda a gente entrega <strong>todos os dias</strong> — e às segundas e
+          sextas o açaí é <strong>montado na hora</strong>, ali na banca.
+        </p>
+
+        <div class="dias">
+          <div class="dias__bloco dias__bloco--destaque reveal">
+            <span class="dias__rotulo">Montado na hora</span>
+            <strong class="dias__valor">Segunda e sexta</strong>
+            <span class="dias__nota">Açaí montado na hora, na banca. Dá para comprar sem encomendar.</span>
+          </div>
+          <div class="dias__bloco reveal">
+            <span class="dias__rotulo">Entrega de encomenda</span>
+            <strong class="dias__valor">Todos os dias</strong>
+            <span class="dias__nota">Encomendou, a gente separa e entrega no dia que você escolher.</span>
+          </div>
+        </div>
+
+        <ol class="timeline">
+          <li class="reveal">
+            <span class="timeline__time">8:45 – 9:00</span>
+            <span class="timeline__label">1º intervalo</span>
+            <span class="timeline__note">Retirada das encomendas, todos os dias. Chegou, pegou.</span>
+          </li>
+          <li class="reveal">
+            <span class="timeline__time">10:45 – 11:00</span>
+            <span class="timeline__label">2º intervalo</span>
+            <span class="timeline__note">Venda na banca, por ordem de chegada — segunda e sexta.</span>
+          </li>
+        </ol>
+      </div>
+
+      <figure class="split__media reveal parallax cortina inclina">
+        <img src="img/acai-escola.jpg"
+             alt="Açaí do Açaébas servido na escola, com banana e leite condensado"
+             loading="lazy" decoding="async">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O AÇAÍ ============ -->
+<section class="section section--dark" id="acai">
+  <div class="wrap">
+    <div class="split split--reverse">
+      <div class="split__text reveal">
+        <p class="eyebrow eyebrow--light">O açaí</p>
+        <h2 class="texto-anima">Um copo generoso. Os complementos são por sua conta.</h2>
+        <p class="lead">
+          São 400&nbsp;ml de açaí cremoso por R$&nbsp;15. E aqui não tem pegadinha de
+          “cada adicional custa mais”: escolha <strong>quantos complementos quiser</strong>,
+          o preço é o mesmo.
+        </p>
+        <ul class="chips">
+          <li>Leite em pó</li>
+          <li>Leite condensado</li>
+          <li>Granola</li>
+          <li>Banana</li>
+          <li>Paçoca</li>
+        </ul>
+        <a href="#pedido" class="btn btn--lg">Montar o meu agora</a>
+      </div>
+
+      <figure class="split__media reveal parallax cortina inclina">
+        <img src="img/copo-acai.jpg" class="foco-topo"
+             alt="Detalhe dos complementos no topo do copo de açaí"
+             loading="lazy" decoding="async">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAIXA DESLIZANTE ============ -->
+<div class="faixa" aria-hidden="true">
+  <div class="faixa__trilho" id="faixaTrilho">
+    <!-- Este grupo é o molde. O script repete os itens até uma metade
+         cobrir a tela e então duplica o grupo, para o giro não abrir buraco. -->
+    <div class="faixa__grupo">
+      <span>400 ml</span><i>◆</i><span>sem fila</span><i>◆</i><span>R$ 15</span><i>◆</i>
+      <span>entrega todo dia</span><i>◆</i><span>montado na hora seg e sex</span><i>◆</i>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PEDIDO ============ -->
+<section class="section" id="pedido">
+  <div class="wrap wrap--narrow">
+    <header class="section__head reveal">
+      <p class="eyebrow">Faça sua encomenda</p>
+      <h2 class="texto-anima">Monte seu açaí</h2>
+      <p class="lead">
+        Marque os complementos, diga para qual dia e clique no botão.
+        A gente abre o WhatsApp com o pedido já escrito — você só aperta enviar.
+      </p>
+    </header>
+
+    <form id="orderForm" class="order reveal" novalidate>
+      <fieldset class="field">
+        <legend class="field__label">
+          Complementos <span class="field__hint">escolha quantos quiser, sem custo extra</span>
+        </legend>
+        <div class="toppings">
+          <label class="topping">
+            <input type="checkbox" name="complemento" value="leite em pó">
+            <span class="topping__box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+            <span class="topping__name">Leite em pó</span>
+          </label>
+          <label class="topping">
+            <input type="checkbox" name="complemento" value="leite condensado">
+            <span class="topping__box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+            <span class="topping__name">Leite condensado</span>
+          </label>
+          <label class="topping">
+            <input type="checkbox" name="complemento" value="granola">
+            <span class="topping__box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+            <span class="topping__name">Granola</span>
+          </label>
+          <label class="topping">
+            <input type="checkbox" name="complemento" value="banana">
+            <span class="topping__box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+            <span class="topping__name">Banana</span>
+          </label>
+          <label class="topping">
+            <input type="checkbox" name="complemento" value="paçoca">
+            <span class="topping__box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+            <span class="topping__name">Paçoca</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field__label" for="nome">Seu nome</label>
+          <!-- 100 = mesmo limite do constraint `pedidos_nome_valido` no banco.
+               Se mudar aqui, mude lá também, senão o pedido é recusado só depois
+               de o WhatsApp já ter aberto. -->
+          <input type="text" id="nome" name="nome" placeholder="Como te chamamos?" autocomplete="name" maxlength="100" required>
+        </div>
+        <div class="field">
+          <label class="field__label" for="turma">Turma</label>
+          <select id="turma" name="turma" required>
+            <option value="">Selecione sua turma</option>
+            <option value="6A">6A</option>
+            <option value="7A">7A</option>
+            <option value="8A">8A</option>
+            <option value="9A">9A</option>
+            <option value="1A">1A</option>
+            <option value="1B">1B</option>
+            <option value="2A">2A</option>
+            <option value="2B">2B</option>
+            <option value="3A">3A</option>
+            <option value="3B">3B</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="dia">Para qual dia?</label>
+        <input type="date" id="dia" name="dia" required>
+        <p class="aviso-dia" id="avisoDia" role="status" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="summary" aria-live="polite">
+        <div class="summary__row">
+          <span class="summary__label">Seu pedido</span>
+          <span class="summary__price">R$ 15,00</span>
+        </div>
+        <p class="summary__text" id="summaryText">Açaí de 400 ml, puro</p>
+        <p class="summary__meta" id="summaryMeta">Retirada no 1º intervalo, sem fila</p>
+      </div>
+
+      <button type="submit" class="btn btn--lg btn--block btn--wa" id="submitBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="wa-icon"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.8 14.13c-.24.68-1.42 1.31-1.95 1.36-.5.05-.97.23-3.27-.68-2.75-1.08-4.5-3.9-4.64-4.08-.13-.18-1.1-1.47-1.1-2.8 0-1.33.7-1.98.94-2.25.25-.27.54-.34.72-.34.18 0 .36 0 .52.01.17.01.39-.06.61.47.24.55.79 1.9.86 2.04.07.14.12.3.02.48-.09.18-.14.29-.28.45-.14.16-.29.35-.41.47-.14.14-.28.29-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.14.43.12.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.22.61-.13.25.09 1.58.75 1.85.88.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></svg>
+        Fazer encomenda no WhatsApp
+      </button>
+      <p class="order__status" id="orderStatus" role="status" aria-live="polite" hidden></p>
+      <p class="order__note">Nada é enviado automaticamente — a mensagem abre pronta e você confere antes.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ DOAÇÃO ============ -->
+<section class="section section--plum" id="doacao">
+  <div class="wrap">
+    <header class="section__head section__head--center reveal">
+      <p class="eyebrow eyebrow--light">Nosso projeto</p>
+      <h2 class="texto-anima">Cada copo vendido vira roupa, comida e sabão para alguém.</h2>
+    </header>
+
+    <div class="give">
+      <figure class="give__media reveal parallax cortina inclina">
+        <img src="https://images.pexels.com/photos/6591166/pexels-photo-6591166.jpeg?auto=compress&cs=tinysrgb&w=1100"
+             alt="Voluntários separando alimentos para doação" loading="lazy" decoding="async">
+      </figure>
+
+      <div class="give__text reveal">
+        <p class="lead pinta">
+          Uma parte do lucro do Açaébas é doada para a
+          <strong>Igreja São Francisco de Assis</strong>, que usa o valor para comprar
+          o que realmente está faltando nas famílias atendidas.
+        </p>
+        <ul class="give__list">
+          <li class="reveal"><strong>Roupas</strong><span>peças básicas e agasalhos</span></li>
+          <li class="reveal"><strong>Alimentos</strong><span>itens de cesta básica</span></li>
+          <li class="reveal"><strong>Produtos de limpeza</strong><span>higiene e limpeza da casa</span></li>
+        </ul>
+
+        <div class="callout reveal">
+          <h3>Quer doar também?</h3>
+          <p>
+            Tem uma <strong>caixa de papelão na secretaria da escola</strong>.
+            É só deixar sua doação lá — roupa, alimento ou produto de limpeza —
+            que ela vai junto com a nossa.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="contato">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <img src="img/logo.webp" alt="" class="logo__img logo__img--grande" width="56" height="56">
+      <div>
+        <strong>Açaébas</strong>
+        <p>Açaí na Escola Anglo Leonardo da Vinci — Osasco, SP</p>
+      </div>
+    </div>
+
+    <div class="footer__cols">
+      <div class="footer__col">
+        <h4>Falar com a gente</h4>
+        <a href="https://wa.me/5511912460802" target="_blank" rel="noopener">WhatsApp (11) 91246-0802</a>
+        <a href="https://instagram.com/acaebas.acai" target="_blank" rel="noopener">Instagram @acaebas.acai</a>
+      </div>
+      <div class="footer__col">
+        <h4>Intervalos</h4>
+        <p>1º — 8:45 às 9:00</p>
+        <p>2º — 10:45 às 11:00</p>
+      </div>
+      <div class="footer__col">
+        <h4>Doações</h4>
+        <p>Caixa na secretaria da escola</p>
+        <p>Igreja São Francisco de Assis</p>
+      </div>
+    </div>
+
+    <p class="footer__note">Feito por alunos, para alunos. 🍇</p>
+  </div>
+</footer>
+
+<!-- Voltar ao topo, com anel de progresso -->
+<button class="subir" id="subir" aria-label="Voltar ao topo">
+  <svg class="subir__anel" viewBox="0 0 44 44" aria-hidden="true">
+    <circle class="subir__trilho" cx="22" cy="22" r="20"></circle>
+    <circle class="subir__preenche" cx="22" cy="22" r="20"></circle>
+  </svg>
+  <svg class="subir__seta" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 19V5M5 12l7-7 7 7"></path>
+  </svg>
+</button>
+
+<!-- Barra fixa no celular -->
+<div class="dock" id="dock" hidden>
+  <div class="dock__info">
+    <strong id="dockTitle">Açaí 400 ml</strong>
+    <span id="dockSub">R$ 15,00 · sem fila</span>
+  </div>
+  <a href="#pedido" class="btn btn--sm">Encomendar</a>
+</div>
+
+<script src="script.js?v=13eaf85d"></script>
+</body>
+</html>

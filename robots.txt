@@ -1,0 +1,8 @@
+# Sem "Disallow" de propósito.
+#
+# Disallow NÃO impede o acesso — só pede para não rastrear. Listar /painel.html
+# aqui só serviria de placa apontando a área restrita, e ainda impediria o Google
+# de baixar a página e LER o cabeçalho "X-Robots-Tag: noindex" que a mantém fora
+# da busca. Deixando rastrear, o noindex é lido e obedecido.
+User-agent: *
+Allow: /

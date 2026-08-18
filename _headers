@@ -1,0 +1,15 @@
+# Formato Netlify / Cloudflare Pages.
+# O mesmo conteúdo está no vercel.json (formato Vercel). Manter os dois em
+# sincronia faz o site ficar protegido em qualquer uma das hospedagens — a que
+# não for usada vira arquivo inerte, sem nada sensível dentro.
+
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()
+  Content-Security-Policy: frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/painel.html
+  X-Robots-Tag: noindex, nofollow

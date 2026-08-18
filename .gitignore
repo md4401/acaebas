@@ -1,0 +1,11 @@
+# lixo de sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# arquivos originais pesados (não vão para o site)
+originais/
+
+# ferramentas
+.vercel/
+node_modules/
