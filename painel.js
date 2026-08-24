@@ -220,6 +220,8 @@ function desenhar() {
     tr.appendChild(celula("nome-cel", p.nome));
     tr.appendChild(celula("turma-cel", p.turma || "—"));
     tr.appendChild(celula("comp-cel", p.complementos_texto || "— puro —"));
+    tr.appendChild(celula("intervalo-cel", p.intervalo === 2 ? "2º" : "1º"));
+    tr.appendChild(celula("recado-cel", p.recado || "—"));
 
     const tdStatus = document.createElement("td");
     const sel = document.createElement("select");
@@ -336,7 +338,7 @@ document.getElementById("btCsv").addEventListener("click", () => {
   const lista = filtrados();
   if (!lista.length) { avisar("Não há nada para exportar com esses filtros."); return; }
 
-  const cabecalho = ["Dia", "Nome", "Turma", "Complementos", "Status", "Observação", "Total", "Recebido em"];
+  const cabecalho = ["Dia", "Nome", "Turma", "Complementos", "Retira", "Recado do cliente", "Status", "Sua anotação", "Total", "Recebido em"];
 
   /* Um nome como  =cmd|'/c calc'!A1  vira FÓRMULA quando o Excel abre o arquivo.
      Como qualquer aluno escolhe o próprio nome no site, isso seria um jeito de
@@ -349,6 +351,7 @@ document.getElementById("btCsv").addEventListener("click", () => {
   const escapar = (v) => `"${semFormula(v).replace(/"/g, '""')}"`;
   const linhas = lista.map((p) => [
     dataBR(p.dia), p.nome, p.turma || "", p.complementos_texto || "",
+    p.intervalo === 2 ? "2º intervalo" : "1º intervalo", p.recado || "",
     p.status, p.observacao || "", Number(p.total).toFixed(2).replace(".", ","), horaBR(p.criado_em)
   ].map(escapar).join(";"));
 

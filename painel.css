@@ -235,7 +235,7 @@ h1 { font-family: "Fraunces", Georgia, serif; font-weight: 600; }
 }
 .tabela {
   width: 100%;
-  min-width: 860px;
+  min-width: 1020px;
   border-collapse: separate;
   border-spacing: 0;
   background: #fff;
@@ -343,3 +343,7 @@ h1 { font-family: "Fraunces", Georgia, serif; font-weight: 600; }
   .sel-status { border: 0; background: none !important; padding: 0; }
   .obs-cel input { border: 0; }
 }
+
+/* Colunas novas: intervalo e recado do cliente */
+.intervalo-cel { white-space: nowrap; font-weight: 600; color: var(--plum-800); }
+.recado-cel { max-width: 220px; font-size: .85rem; color: var(--ink-soft); }

@@ -343,6 +343,9 @@ const form = document.getElementById("orderForm");
 const inputNome = document.getElementById("nome");
 const inputTurma = document.getElementById("turma");
 const inputDia = document.getElementById("dia");
+const inputRecado = document.getElementById("recado");
+const contadorRecado = document.getElementById("contadorRecado");
+const radiosIntervalo = Array.from(document.querySelectorAll('input[name="intervalo"]'));
 const resumo = document.querySelector(".summary");
 const resumoTexto = document.getElementById("summaryText");
 const resumoMeta = document.getElementById("summaryMeta");
@@ -352,6 +355,15 @@ const hoje = new Date();
 const hojeISO = new Date(hoje - hoje.getTimezoneOffset() * 60000).toISOString().split("T")[0];
 inputDia.value = hojeISO;
 inputDia.min = hojeISO;
+
+function intervaloEscolhido() {
+  const marcado = radiosIntervalo.find((r) => r.checked);
+  return marcado ? Number(marcado.value) : 1;
+}
+
+function textoDoIntervalo(n) {
+  return n === 2 ? "2º intervalo (10:45 às 11:00)" : "1º intervalo (8:45 às 9:00)";
+}
 
 function complementosEscolhidos() {
   return checkboxes.filter((c) => c.checked).map((c) => c.value);
@@ -407,9 +419,10 @@ function escreverResumo() {
     : "Açaí de 400 ml, puro";
   const quando = inputDia.value === hojeISO ? "hoje" : `dia ${dataPorExtenso(inputDia.value)}`;
   const info = contarDia(inputDia.value);
+  const qualIntervalo = intervaloEscolhido() === 2 ? "no 2º intervalo" : "no 1º intervalo";
   resumoMeta.textContent = info.tipo === "hora"
-    ? `Retirada ${quando}, no 1º intervalo — montado na hora`
-    : `Retirada ${quando}, no 1º intervalo — sem fila`;
+    ? `Retirada ${quando}, ${qualIntervalo} — montado na hora`
+    : `Retirada ${quando}, ${qualIntervalo} — sem fila`;
   mostrarAvisoDia();
   atualizarDock(itens.length);
 }
@@ -436,6 +449,13 @@ checkboxes.forEach((caixa) => {
   });
 });
 inputDia.addEventListener("change", atualizarResumo);
+radiosIntervalo.forEach((r) => r.addEventListener("change", atualizarResumo));
+
+inputRecado.addEventListener("input", () => {
+  const usados = inputRecado.value.length;
+  contadorRecado.textContent = `${usados} / 100`;
+  contadorRecado.classList.toggle("no-limite", usados >= 100);
+});
 inputTurma.addEventListener("change", () => inputTurma.classList.remove("is-invalid"));
 
 function marcarErro(campo) {
@@ -454,7 +474,7 @@ function mostrarAviso(texto, tipo) {
 /* Registra o pedido no banco. Devolve uma promessa — não usamos await antes
    de abrir o WhatsApp, senão o navegador bloqueia a aba nova por perder o
    clique do usuário. */
-function registrarPedido({ nome, turma, dia, complementos }) {
+function registrarPedido({ nome, turma, dia, complementos, intervalo, recado }) {
   return fetch(`${SUPABASE_URL}/rest/v1/pedidos`, {
     method: "POST",
     headers: {
@@ -467,7 +487,9 @@ function registrarPedido({ nome, turma, dia, complementos }) {
       nome,
       turma: turma || null,
       dia,
-      complementos
+      complementos,
+      intervalo,
+      recado: recado || null
     }),
     keepalive: true          // termina de enviar mesmo se a aba mudar
   }).then((resposta) => {
@@ -491,9 +513,11 @@ form.addEventListener("submit", (evento) => {
   const itens = complementosEscolhidos();
   const turma = inputTurma.value.trim();
   const dia = inputDia.value;
+  const intervalo = intervaloEscolhido();
+  const recado = inputRecado.value.trim().slice(0, 100);
 
   // 1. dispara o registro (sem esperar)
-  const salvando = registrarPedido({ nome, turma, dia, complementos: itens });
+  const salvando = registrarPedido({ nome, turma, dia, complementos: itens, intervalo, recado });
 
   // 2. abre o WhatsApp no mesmo clique, para não ser bloqueado
   const linhas = [
@@ -504,9 +528,10 @@ form.addEventListener("submit", (evento) => {
     `Nome: ${nome} — Turma: ${turma}`,
     `Total: ${PRECO} (copo de 400 ml)`,
     contarDia(dia).tipo === "hora"
-      ? "Retiro no 1º intervalo (dia de açaí montado na hora)."
-      : "Retiro no 1º intervalo."
+      ? `Retiro no ${textoDoIntervalo(intervalo)} — dia de açaí montado na hora.`
+      : `Retiro no ${textoDoIntervalo(intervalo)}.`
   ];
+  if (recado) linhas.push(`Recado: ${recado}`);
 
   window.open(
     `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(linhas.join("\n"))}`,

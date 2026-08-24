@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=d3d8ee97">
+<link rel="stylesheet" href="style.css?v=d031e9cd">
 <script src="intro.js?v=fcf2452d"></script>
 </head>
 <body>
@@ -114,7 +114,7 @@
           <li class="reveal">
             <span class="timeline__time">10:45 – 11:00</span>
             <span class="timeline__label">2º intervalo</span>
-            <span class="timeline__note">Venda na banca, por ordem de chegada — segunda e sexta.</span>
+            <span class="timeline__note">Retirada de encomenda ou venda na banca (banca só segunda e sexta).</span>
           </li>
         </ol>
       </div>
@@ -249,6 +249,37 @@
         <p class="aviso-dia" id="avisoDia" role="status" aria-live="polite" hidden></p>
       </div>
 
+      <fieldset class="field">
+        <legend class="field__label">Quando quer retirar?</legend>
+        <div class="intervalos">
+          <label class="intervalo">
+            <input type="radio" name="intervalo" value="1" checked>
+            <span class="intervalo__marca"></span>
+            <span class="intervalo__texto">
+              <strong>1º intervalo</strong>
+              <span>8:45 às 9:00</span>
+            </span>
+          </label>
+          <label class="intervalo">
+            <input type="radio" name="intervalo" value="2">
+            <span class="intervalo__marca"></span>
+            <span class="intervalo__texto">
+              <strong>2º intervalo</strong>
+              <span>10:45 às 11:00</span>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label class="field__label" for="recado">
+          Quer deixar um recado? <span class="field__hint">opcional</span>
+        </label>
+        <textarea id="recado" name="recado" rows="2" maxlength="100"
+                  placeholder="Ex.: pode caprichar na granola"></textarea>
+        <p class="contador" id="contadorRecado">0 / 100</p>
+      </div>
+
       <div class="summary" aria-live="polite">
         <div class="summary__row">
           <span class="summary__label">Seu pedido</span>
@@ -360,6 +391,6 @@
   <a href="#pedido" class="btn btn--sm">Encomendar</a>
 </div>
 
-<script src="script.js?v=13eaf85d"></script>
+<script src="script.js?v=0f4f5579"></script>
 </body>
 </html>
