@@ -181,6 +181,12 @@ function filtrados() {
   return lista;
 }
 
+/* O banco guarda "entregue"; na tela e no Excel mostramos "Retirado".
+   Mudar o valor gravado exigiria migrar os pedidos que já existem.
+   Fica no escopo do arquivo porque a tabela E a exportação usam. */
+const STATUS = [["novo","Novo"],["confirmado","Confirmado"],["entregue","Retirado"],["cancelado","Cancelado"]];
+const rotuloStatus = (v) => (STATUS.find((s) => s[0] === v) || [v, v])[1];
+
 function desenhar() {
   const lista = filtrados();
 
@@ -200,7 +206,6 @@ function desenhar() {
   corpo.textContent = "";
   vazio.hidden = lista.length > 0;
 
-  const STATUS = [["novo","Novo"],["confirmado","Confirmado"],["entregue","Entregue"],["cancelado","Cancelado"]];
 
   /* Nada aqui usa innerHTML: cada célula é criada como nó e o texto entra por
      textContent. Assim nenhum dado vindo do banco pode virar HTML, mesmo que
@@ -352,7 +357,7 @@ document.getElementById("btCsv").addEventListener("click", () => {
   const linhas = lista.map((p) => [
     dataBR(p.dia), p.nome, p.turma || "", p.complementos_texto || "",
     p.intervalo === 2 ? "2º intervalo" : "1º intervalo", p.recado || "",
-    p.status, p.observacao || "", Number(p.total).toFixed(2).replace(".", ","), horaBR(p.criado_em)
+    rotuloStatus(p.status), p.observacao || "", Number(p.total).toFixed(2).replace(".", ","), horaBR(p.criado_em)
   ].map(escapar).join(";"));
 
   // ponto-e-vírgula + BOM = abre certinho no Excel em português

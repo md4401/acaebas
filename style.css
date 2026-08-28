@@ -1069,7 +1069,7 @@ input.is-invalid, .order select.is-invalid { border-color: var(--berry); backgro
   border: 1px solid rgba(120,150,40,.4);
   color: #4d6413;
 }
-.aviso-dia--entrega {
+.aviso-dia--retirada {
   background: rgba(107,42,144,.08);
   border: 1px solid rgba(107,42,144,.25);
   color: var(--plum-800);

@@ -8,9 +8,9 @@ const PRECO = "R$ 15,00";
 /* Dias de funcionamento.
    0=domingo, 1=segunda ... 6=sábado.
    MONTADO_NA_HORA: dias em que o açaí é montado na hora, na banca.
-   ENTREGA: dias em que a encomenda é entregue. */
+   RETIRADA: dias em que dá para passar e pegar a encomenda. */
 const MONTADO_NA_HORA = [1, 5];              // segunda e sexta
-const ENTREGA = [1, 2, 3, 4, 5];           // todo dia de aula
+const RETIRADA = [1, 2, 3, 4, 5];           // todo dia de aula
 
 /* Banco de dados (Supabase) — onde os pedidos ficam registrados.
    Esta chave é pública de propósito: ela SÓ consegue inserir pedidos.
@@ -392,16 +392,16 @@ function diaDaSemana(iso) {
 function contarDia(iso) {
   if (!iso) return { ok: false, tipo: "fechado", texto: "Escolha um dia." };
   const d = diaDaSemana(iso);
-  if (!ENTREGA.includes(d)) {
+  if (!RETIRADA.includes(d)) {
     return { ok: false, tipo: "fechado",
              texto: "Nesse dia não tem aula — escolha um dia de segunda a sexta." };
   }
   if (MONTADO_NA_HORA.includes(d)) {
     return { ok: true, tipo: "hora",
-             texto: "Entregamos sua encomenda nesse dia — e nele o açaí é montado na hora, então o seu sai fresquinho." };
+             texto: "Nesse dia você passa na banca e pega o seu — e nele o açaí é montado na hora, sai fresquinho." };
   }
-  return { ok: true, tipo: "entrega",
-           texto: "Entregamos sua encomenda nesse dia. Açaí montado na hora só nas segundas e sextas." };
+  return { ok: true, tipo: "retirada",
+           texto: "Nesse dia você passa na banca e pega a sua encomenda. Montado na hora só nas segundas e sextas." };
 }
 
 function mostrarAvisoDia() {
